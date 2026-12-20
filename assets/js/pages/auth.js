@@ -1,11 +1,13 @@
 /**
  * Authentication page logic — frontend-only demo.
+ * No forced fullscreen, no real auth, no password storage.
  */
 
 import { showToast } from '../components/toast.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const STRENGTH_LABELS = ['خیلی ضعیف', 'ضعیف', 'متوسط', 'خوب', 'قوی'];
+const STRENGTH_LABELS = ['', 'خیلی ضعیف', 'ضعیف', 'متوسط', 'خوب', 'قوی'];
+const PASSWORD_HINT = 'حداقل ۸ کاراکتر';
 
 export function initAuth(config) {
   const minLen = config?.auth?.minPasswordLength ?? 8;
@@ -153,7 +155,7 @@ function initSignupForm(minLen) {
     const strength = document.getElementById('strength');
     if (strength) strength.dataset.score = '0';
     const label = document.getElementById('strength-label');
-    if (label) label.textContent = '';
+    if (label) label.textContent = PASSWORD_HINT;
   });
 
   form.firstName?.addEventListener('input', () => setFieldError('signup-firstname', ''));
@@ -193,19 +195,19 @@ function scorePassword(pw) {
 
 function initSignupStrength() {
   const input = document.getElementById('signup-password');
-  const wrap = document.getElementById('strength');
+  const wrap  = document.getElementById('strength');
   const label = document.getElementById('strength-label');
   if (!input || !wrap || !label) return;
 
   input.addEventListener('input', () => {
     if (!input.value) {
       wrap.dataset.score = '0';
-      label.textContent = '';
+      label.textContent = PASSWORD_HINT;
       return;
     }
     const score = scorePassword(input.value);
     wrap.dataset.score = String(score);
-    label.textContent = STRENGTH_LABELS[score] ?? '';
+    label.textContent = STRENGTH_LABELS[score + 1] ?? '';
   });
 }
 

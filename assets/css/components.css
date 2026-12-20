@@ -8,8 +8,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 48px;
-  padding: 0 20px;
+  height: 44px;
+  padding: 0 18px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font-size: 14px;
@@ -20,19 +20,21 @@
   transition: background var(--transition),
               border-color var(--transition),
               transform var(--transition),
-              box-shadow var(--transition);
+              box-shadow var(--transition),
+              opacity var(--transition);
 }
 
-.btn:active { transform: translateY(1px); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
 .btn--block { width: 100%; }
 
 .btn--primary {
   background: var(--gradient-primary);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(124, 58, 237, .26);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, .24);
 }
-.btn--primary:hover {
-  box-shadow: 0 10px 26px rgba(124, 58, 237, .36);
+.btn--primary:hover:not(:disabled) {
+  box-shadow: 0 8px 22px rgba(124, 58, 237, .34);
 }
 
 .btn--google {
@@ -40,7 +42,36 @@
   border-color: var(--color-border);
   color: var(--color-text);
 }
-.btn--google:hover { background: #f8fafc; border-color: var(--color-border-2); }
+.btn--google:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: var(--color-border-2);
+}
+
+/* Loading state */
+.btn--loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  animation: btn-spin 700ms linear infinite;
+}
+.btn--google.btn--loading::after {
+  border-color: rgba(15, 23, 42, .2);
+  border-top-color: var(--color-text);
+}
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
 
 /* ---------- Fields ---------- */
 .field {
@@ -61,7 +92,7 @@
 .field input[type="password"],
 .field input[type="url"] {
   width: 100%;
-  height: 48px;
+  height: 44px;
   padding: 0 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -71,7 +102,6 @@
               box-shadow var(--transition);
 }
 
-/* ورودی‌های لاتین */
 .field input[dir="ltr"] {
   direction: ltr;
   text-align: left;
@@ -94,18 +124,18 @@
   box-shadow: 0 0 0 4px rgba(220, 38, 38, .10);
 }
 
-/* کنترل رمز عبور — آیکون چشم سمت راست، بدون تداخل */
+/* Password control — eye icon on right side */
 .field__control { position: relative; }
 
 .field .field__control input[type="password"],
 .field .field__control input[type="text"] {
-  padding-right: 46px;
+  padding-right: 44px;
   padding-left: 14px;
 }
 
 .field__toggle {
   position: absolute;
-  right: 6px;
+  right: 4px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
@@ -122,12 +152,11 @@
 .field__toggle:hover { background: #f1f5f9; color: var(--color-text); }
 .field__toggle.is-visible { color: var(--color-primary); }
 
-/* خطاها فقط وقتی متن دارند نمایش داده شوند → حذف فضای خالی اضافه */
+/* Errors only when they have text — no reserved empty space */
 .field__error {
   font-size: 12px;
   line-height: 1.5;
   color: var(--color-danger);
-  margin-top: 2px;
 }
 .field__error:empty { display: none; }
 
@@ -143,8 +172,8 @@
   user-select: none;
 }
 .checkbox input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   margin: 0;
   accent-color: var(--color-primary);
   cursor: pointer;
@@ -163,15 +192,16 @@
 }
 .link:hover { color: var(--color-primary-7); text-decoration: underline; }
 
-/* ---------- Password strength ---------- */
+/* ---------- Password strength (single compact row, fixed height) ---------- */
 .strength {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-top: 4px;
+  align-items: center;
+  gap: var(--space-2);
+  height: 16px;
 }
 .strength__bar {
-  height: 5px;
+  flex: 1;
+  height: 4px;
   background: #eef2f7;
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -184,11 +214,12 @@
   transition: width 220ms ease, background 220ms ease;
 }
 .strength__label {
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: 11px;
   color: var(--color-text-mut);
+  line-height: 1;
+  min-width: 72px;
+  text-align: left;
 }
-.strength__label:empty { display: none; }
 
 .strength[data-score="1"] .strength__fill { width: 30%; background: #ef4444; }
 .strength[data-score="2"] .strength__fill { width: 55%; background: #f59e0b; }
@@ -217,7 +248,7 @@
   font-size: 13px;
   font-weight: 700;
   box-shadow: var(--shadow-lg);
-  animation: toast-in 220ms ease;
+  animation: toast-in 200ms ease;
 }
 
 .toast--success { background: #15803d; }
@@ -225,7 +256,7 @@
 .toast--warn    { background: #b45309; }
 .toast--info    { background: #1e40af; }
 
-.toast--leaving { opacity: 0; transform: translateY(6px); transition: all 240ms ease; }
+.toast--leaving { opacity: 0; transform: translateY(6px); transition: all 200ms ease; }
 
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(8px); }

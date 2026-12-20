@@ -1,5 +1,5 @@
 /* =========================================================
-   BASE — Fonts (TTF), Reset, Tokens, RTL
+   BASE — Fonts (TTF), Reset, Tokens
    ========================================================= */
 
 @font-face {
@@ -18,7 +18,6 @@
   font-display: swap;
 }
 
-/* ---------- Design Tokens ---------- */
 :root {
   /* Colors */
   --color-bg:        #f8fafc;
@@ -53,7 +52,7 @@
   --shadow-md: 0 4px 14px rgba(15, 23, 42, .08);
   --shadow-lg: 0 24px 64px rgba(15, 23, 42, .16);
 
-  /* Spacing scale (4/8 based) */
+  /* Spacing scale (4px base) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -73,6 +72,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
 html, body { min-height: 100%; }
 
 body {
