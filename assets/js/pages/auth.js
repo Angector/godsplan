@@ -1,10 +1,5 @@
 /**
- * Authentication page logic.
- * Handles: view switching, password visibility, validation,
- * password strength, and clearly-marked demo interactions.
- *
- * NOTE: This is frontend-only. No real authentication is performed.
- * Passwords are NEVER stored anywhere.
+ * Authentication page logic — frontend-only demo.
  */
 
 import { showToast } from '../components/toast.js';
@@ -25,27 +20,23 @@ export function initAuth(config) {
 }
 
 /* ---------------- View switching ---------------- */
-
 function initViewSwitching() {
   const views = Array.from(document.querySelectorAll('.auth-view'));
 
   function show(name) {
-    views.forEach((v) => {
-      v.hidden = v.dataset.view !== name;
-    });
-    // Focus first focusable field in the active view for accessibility
+    views.forEach((v) => { v.hidden = v.dataset.view !== name; });
     const active = views.find((v) => !v.hidden);
     const firstField = active?.querySelector('input, button');
     if (firstField) {
-      requestAnimationFrame(() => firstField.focus());
+      requestAnimationFrame(() => firstField.focus({ preventScroll: true }));
     }
   }
 
   document.querySelectorAll('[data-action]').forEach((el) => {
     const action = el.dataset.action;
-    if (action === 'go-signup')  el.addEventListener('click', () => show('signup'));
-    if (action === 'go-login')   el.addEventListener('click', () => show('login'));
-    if (action === 'go-forgot')  el.addEventListener('click', () => show('forgot'));
+    if (action === 'go-signup') el.addEventListener('click', () => show('signup'));
+    if (action === 'go-login')  el.addEventListener('click', () => show('login'));
+    if (action === 'go-forgot') el.addEventListener('click', () => show('forgot'));
     if (action === 'google-login' || action === 'google-signup') {
       el.addEventListener('click', () => {
         showToast('ورود با گوگل به‌زودی فعال می‌شود (نمایشی)', 'info');
@@ -55,26 +46,21 @@ function initViewSwitching() {
 }
 
 /* ---------------- Password visibility ---------------- */
-
 function initPasswordToggles() {
   document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const input = document.getElementById(btn.dataset.togglePassword);
       if (!input) return;
 
-      const currentlyHidden = input.type === 'password';
-      input.type = currentlyHidden ? 'text' : 'password';
-      btn.classList.toggle('is-visible', currentlyHidden);
-      btn.setAttribute(
-        'aria-label',
-        currentlyHidden ? 'مخفی کردن رمز' : 'نمایش رمز'
-      );
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.classList.toggle('is-visible', show);
+      btn.setAttribute('aria-label', show ? 'مخفی کردن رمز' : 'نمایش رمز');
     });
   });
 }
 
 /* ---------------- Validation helpers ---------------- */
-
 function setFieldError(fieldId, message) {
   const input = document.getElementById(fieldId);
   const error = document.querySelector(`[data-error-for="${fieldId}"]`);
@@ -100,35 +86,29 @@ function validateRequired(fieldId, value, message) {
   return ok;
 }
 
-/* ---------------- Login form ---------------- */
-
+/* ---------------- Login ---------------- */
 function initLoginForm() {
   const form = document.getElementById('login-form');
   if (!form) return;
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-
     const email = form.email.value.trim();
     const password = form.password.value;
 
     const okEmail = validateEmail('login-email', email);
     const okPass  = validatePassword('login-password', password, 8);
-
     if (!okEmail || !okPass) return;
 
-    // DEMO ONLY — no real authentication.
     showToast('ورود موفق (نمایشی)', 'success');
     form.reset();
   });
 
-  // Live clear of errors while typing
   form.email?.addEventListener('input', () => setFieldError('login-email', ''));
   form.password?.addEventListener('input', () => setFieldError('login-password', ''));
 }
 
-/* ---------------- Signup form ---------------- */
-
+/* ---------------- Signup ---------------- */
 function initSignupForm(minLen) {
   const form = document.getElementById('signup-form');
   if (!form) return;
@@ -145,7 +125,7 @@ function initSignupForm(minLen) {
 
     let ok = true;
     ok = validateRequired('signup-firstname', firstName, 'نام را وارد کنید') && ok;
-    ok = validateRequired('signup-lastname',  lastName,  'نام خانوادگی را وارد کنید') && ok;
+    ok = validateRequired('signup-lastname', lastName, 'نام خانوادگی را وارد کنید') && ok;
     ok = validateEmail('signup-email', email) && ok;
     ok = validatePassword('signup-password', password, minLen) && ok;
 
@@ -168,39 +148,32 @@ function initSignupForm(minLen) {
 
     if (!ok) return;
 
-    // DEMO ONLY — no real account is created and no password is stored.
     showToast('حساب شما ساخته شد (نمایشی)', 'success');
     form.reset();
-    // Reset strength indicator
     const strength = document.getElementById('strength');
     if (strength) strength.dataset.score = '0';
     const label = document.getElementById('strength-label');
     if (label) label.textContent = '';
   });
 
-  // Clear errors on typing
   form.firstName?.addEventListener('input', () => setFieldError('signup-firstname', ''));
-  form.lastName?.addEventListener('input',  () => setFieldError('signup-lastname', ''));
-  form.email?.addEventListener('input',     () => setFieldError('signup-email', ''));
-  form.password?.addEventListener('input',  () => setFieldError('signup-password', ''));
+  form.lastName?.addEventListener('input', () => setFieldError('signup-lastname', ''));
+  form.email?.addEventListener('input', () => setFieldError('signup-email', ''));
+  form.password?.addEventListener('input', () => setFieldError('signup-password', ''));
   form.confirmPassword?.addEventListener('input', () => setFieldError('signup-confirm', ''));
-  form.terms?.addEventListener('change',    () => setFieldError('signup-terms', ''));
+  form.terms?.addEventListener('change', () => setFieldError('signup-terms', ''));
 }
 
-/* ---------------- Forgot form ---------------- */
-
+/* ---------------- Forgot ---------------- */
 function initForgotForm() {
   const form = document.getElementById('forgot-form');
   if (!form) return;
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-
     const email = form.email.value.trim();
-    const ok = validateEmail('forgot-email', email);
-    if (!ok) return;
+    if (!validateEmail('forgot-email', email)) return;
 
-    // DEMO ONLY — no email is actually sent.
     showToast('لینک بازیابی ارسال شد (نمایشی)', 'success');
     form.reset();
   });
@@ -209,7 +182,6 @@ function initForgotForm() {
 }
 
 /* ---------------- Password strength ---------------- */
-
 function scorePassword(pw) {
   let score = 0;
   if (pw.length >= 8) score++;
@@ -221,7 +193,7 @@ function scorePassword(pw) {
 
 function initSignupStrength() {
   const input = document.getElementById('signup-password');
-  const wrap  = document.getElementById('strength');
+  const wrap = document.getElementById('strength');
   const label = document.getElementById('strength-label');
   if (!input || !wrap || !label) return;
 
@@ -238,9 +210,8 @@ function initSignupStrength() {
 }
 
 /* ---------------- Password matching ---------------- */
-
 function initSignupMatch() {
-  const pw      = document.getElementById('signup-password');
+  const pw = document.getElementById('signup-password');
   const confirm = document.getElementById('signup-confirm');
   if (!pw || !confirm) return;
 
