@@ -1,11 +1,5 @@
 /**
- * Background configuration panel.
- * Only shown when dev mode is enabled (see config.js / ?dev=1).
- * Allows:
- *   - uploading a local MP4/WebM for immediate preview
- *   - pasting a direct MP4/WebM URL
- *   - resetting to the default video
- *   - removing the video (gradient fallback)
+ * Background configuration panel (dev-only).
  */
 
 import { showToast } from './toast.js';
@@ -17,24 +11,32 @@ export function initDevPanel(videoBg) {
   const panel   = document.getElementById('dev-panel');
   if (!trigger || !panel) return;
 
-  // Reveal the trigger
   trigger.hidden = false;
 
-  trigger.addEventListener('click', () => {
-    panel.hidden = !panel.hidden;
-  });
-
-  panel.querySelector('[data-close]')?.addEventListener('click', () => {
-    panel.hidden = true;
-  });
+  trigger.addEventListener('click', () => { panel.hidden = !panel.hidden; });
+  panel.querySelector('[data-close]')?.addEventListener('click', () => { panel.hidden = true; });
 
   const fileInput  = document.getElementById('dev-video-file');
   const urlInput   = document.getElementById('dev-video-url');
   const applyBtn   = document.getElementById('dev-url-apply');
   const resetBtn   = document.getElementById('dev-reset');
   const removeBtn  = document.getElementById('dev-remove');
+  const cropInput  = document.getElementById('dev-video-crop');
+  const cropValue  = document.getElementById('dev-crop-value');
 
-  // Local file → immediate preview
+  // Crop slider
+  cropInput?.addEventListener('input', () => {
+    const v = parseFloat(cropInput.value);
+    if (cropValue) cropValue.textContent = v.toFixed(2);
+    videoBg.applyCrop(v);
+  });
+
+  // Set initial value from videoBg
+  if (cropInput) {
+    cropInput.value = videoBg.getCrop?.() ?? 1.04;
+    if (cropValue) cropValue.textContent = videoBg.getCrop?.().toFixed(2) ?? '1.04';
+  }
+
   fileInput?.addEventListener('change', () => {
     const file = fileInput.files?.[0];
     if (!file) return;
@@ -50,13 +52,9 @@ export function initDevPanel(videoBg) {
     showToast('پیش‌نمایش فایل محلی فعال شد (موقت)', 'info');
   });
 
-  // Direct URL apply
   applyBtn?.addEventListener('click', () => {
     const value = urlInput.value.trim();
-    if (!value) {
-      showToast('آدرس ویدیو را وارد کنید', 'warn');
-      return;
-    }
+    if (!value) { showToast('آدرس ویدیو را وارد کنید', 'warn'); return; }
 
     let parsed;
     try {
@@ -67,10 +65,7 @@ export function initDevPanel(videoBg) {
     }
 
     if (!DIRECT_VIDEO_RE.test(parsed.pathname)) {
-      showToast(
-        'آدرس باید به یک فایل مستقیم MP4 یا WebM اشاره کند (نه صفحه YouTube/Vimeo)',
-        'warn'
-      );
+      showToast('آدرس باید به فایل مستقیم MP4 یا WebM اشاره کند', 'warn');
       return;
     }
 
@@ -79,15 +74,15 @@ export function initDevPanel(videoBg) {
     showToast('آدرس ویدیو اعمال شد', 'success');
   });
 
-  // Reset
   resetBtn?.addEventListener('click', () => {
     videoBg.reset();
     fileInput.value = '';
     urlInput.value = '';
+    if (cropInput) cropInput.value = '1.04';
+    if (cropValue) cropValue.textContent = '1.04';
     showToast('به ویدیوی پیش‌فرض بازنشانی شد', 'info');
   });
 
-  // Remove
   removeBtn?.addEventListener('click', () => {
     videoBg.remove();
     fileInput.value = '';

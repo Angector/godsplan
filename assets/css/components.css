@@ -1,5 +1,5 @@
 /* =========================================================
-   COMPONENTS — Buttons, Fields, Checkbox, Strength, Toast
+   COMPONENTS
    ========================================================= */
 
 /* ---------- Buttons ---------- */
@@ -23,7 +23,6 @@
               box-shadow var(--transition),
               opacity var(--transition);
 }
-
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: .6; cursor: not-allowed; }
 .btn--block { width: 100%; }
@@ -48,7 +47,7 @@
   border-color: var(--color-border-2);
 }
 
-/* Loading state */
+/* Loading */
 .btn--loading {
   position: relative;
   color: transparent !important;
@@ -57,10 +56,8 @@
 .btn--loading::after {
   content: '';
   position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 18px;
-  height: 18px;
+  inset: 0; margin: auto;
+  width: 18px; height: 18px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, .4);
   border-top-color: #fff;
@@ -70,16 +67,10 @@
   border-color: rgba(15, 23, 42, .2);
   border-top-color: var(--color-text);
 }
-@keyframes btn-spin {
-  to { transform: rotate(360deg); }
-}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
 
 /* ---------- Fields ---------- */
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+.field { display: flex; flex-direction: column; gap: 6px; }
 
 .field > label {
   font-size: 13px;
@@ -121,12 +112,18 @@
   outline: none;
 }
 
+/* Defensive: prevent browser :invalid styling from leaking */
+.field input:invalid:not(.is-invalid) {
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
 .field input.is-invalid {
   border-color: var(--color-danger);
   box-shadow: 0 0 0 4px rgba(220, 38, 38, .10);
 }
 
-/* Password control — dual-icon toggle */
+/* Password control — dual icon toggle */
 .field__control { position: relative; }
 
 .field .field__control input[type="password"],
@@ -143,8 +140,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 36px; height: 36px;
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -156,8 +152,7 @@
 
 .field__toggle-icon {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 50%; left: 50%;
   transition: opacity 180ms ease, transform 180ms ease;
 }
 .field__toggle-icon--open {
@@ -197,8 +192,7 @@
   user-select: none;
 }
 .checkbox input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+  width: 16px; height: 16px;
   margin: 0;
   accent-color: var(--color-primary);
   cursor: pointer;
@@ -245,7 +239,6 @@
   min-width: 72px;
   text-align: left;
 }
-
 .strength[data-score="1"] .strength__fill { width: 30%; background: #ef4444; }
 .strength[data-score="2"] .strength__fill { width: 55%; background: #f59e0b; }
 .strength[data-score="3"] .strength__fill { width: 80%; background: #22c55e; }
@@ -258,9 +251,7 @@
   transform: translateX(-50%);
   bottom: 24px;
   z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: flex; flex-direction: column; gap: 8px;
   pointer-events: none;
 }
 .toast {

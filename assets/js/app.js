@@ -1,13 +1,24 @@
 /**
  * Application entry point for the authentication page.
- * Bootstraps video background, auth UI and (optionally) the dev panel.
+ *
+ * Responsibilities:
+ *  - Bootstrap the video background (with crop support)
+ *  - Initialize the 3D hero scene (parallax + particles + visibility pause)
+ *  - Initialize the authentication UI (forms, validation, view switching)
+ *  - Optionally initialize the dev panel (only in dev mode)
  */
 
 import { CONFIG } from './config.js';
 import { createVideoBackground } from './components/video-background.js';
 import { initDevPanel } from './components/dev-panel.js';
+import { initHeroScene } from './components/hero-scene.js';
 import { initAuth } from './pages/auth.js';
 
+/**
+ * Dev panel is enabled when:
+ *  - CONFIG.devMode is true, OR
+ *  - the URL contains ?dev=1
+ */
 function isDevEnabled() {
   if (CONFIG.devMode) return true;
   try {
@@ -19,16 +30,20 @@ function isDevEnabled() {
 }
 
 function bootstrap() {
-  // 1) Video background
+  // 1) Video background (with crop support for letterboxed sources)
   const bgContainer = document.getElementById('video-background');
   const videoBg = createVideoBackground(bgContainer, {
     defaultUrl: CONFIG.auth.defaultVideoUrl,
+    defaultCrop: CONFIG.auth.videoCrop,
   });
 
-  // 2) Authentication UI
+  // 2) 3D hero scene — mouse parallax, particles, visibility-aware pausing
+  initHeroScene();
+
+  // 3) Authentication UI — forms, validation, view switching
   initAuth(CONFIG);
 
-  // 3) Dev panel (hidden for normal visitors)
+  // 4) Dev panel — only for developers
   if (isDevEnabled()) {
     initDevPanel(videoBg);
   }
