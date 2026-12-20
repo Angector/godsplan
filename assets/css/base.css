@@ -1,22 +1,10 @@
-/* =========================================================
+﻿/* =========================================================
    BASE — Fonts (TTF), Reset, Tokens
    ========================================================= */
 
-@font-face {
-  font-family: 'Nian';
-  src: url('../media/fonts/Nian-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
-@font-face {
-  font-family: 'Nian';
-  src: url('../media/fonts/Nian-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+
+
 
 :root {
   /* Colors */
@@ -62,8 +50,7 @@
   --space-8: 32px;
 
   /* Typography */
-  --font-primary: 'Nian', 'Vazirmatn', system-ui, -apple-system,
-                  'Segoe UI', Tahoma, sans-serif;
+  --font-primary: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 
   /* Motion */
   --transition: 160ms ease;
