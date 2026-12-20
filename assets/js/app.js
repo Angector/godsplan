@@ -1,24 +1,15 @@
 /**
  * Application entry point for the authentication page.
  *
- * Responsibilities:
- *  - Bootstrap the video background (with crop support)
- *  - Initialize the 3D hero scene (parallax + particles + visibility pause)
- *  - Initialize the authentication UI (forms, validation, view switching)
- *  - Optionally initialize the dev panel (only in dev mode)
+ * The 3D hero object is fully CSS-driven — no JS animation needed.
+ * JS only handles: video background, auth UI, dev panel.
  */
 
 import { CONFIG } from './config.js';
 import { createVideoBackground } from './components/video-background.js';
 import { initDevPanel } from './components/dev-panel.js';
-import { initHeroScene } from './components/hero-scene.js';
 import { initAuth } from './pages/auth.js';
 
-/**
- * Dev panel is enabled when:
- *  - CONFIG.devMode is true, OR
- *  - the URL contains ?dev=1
- */
 function isDevEnabled() {
   if (CONFIG.devMode) return true;
   try {
@@ -30,23 +21,26 @@ function isDevEnabled() {
 }
 
 function bootstrap() {
-  // 1) Video background (with crop support for letterboxed sources)
+  // 1) Video background (your own video, with crop for letterboxing)
   const bgContainer = document.getElementById('video-background');
   const videoBg = createVideoBackground(bgContainer, {
     defaultUrl: CONFIG.auth.defaultVideoUrl,
     defaultCrop: CONFIG.auth.videoCrop,
   });
 
-  // 2) 3D hero scene — mouse parallax, particles, visibility-aware pausing
-  initHeroScene();
-
-  // 3) Authentication UI — forms, validation, view switching
+  // 2) Authentication UI
   initAuth(CONFIG);
 
-  // 4) Dev panel — only for developers
+  // 3) Dev panel (hidden for normal visitors)
   if (isDevEnabled()) {
     initDevPanel(videoBg);
   }
+
+  // 4) Pause animations when the tab is hidden
+  const root = document.documentElement;
+  const updateVisibility = () => root.classList.toggle('is-hidden', document.hidden);
+  document.addEventListener('visibilitychange', updateVisibility);
+  updateVisibility();
 }
 
 if (document.readyState === 'loading') {

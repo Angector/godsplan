@@ -18,14 +18,8 @@
 </head>
 <body class="auth-page">
 
-  <!-- ============== LAYER 1 — VIDEO ============== -->
+  <!-- ============== LAYER 1 — YOUR VIDEO ============== -->
   <div id="video-background" class="video-bg" aria-hidden="true"></div>
-
-  <!-- ============== LAYER 2 — GLOBAL ATMOSPHERE ============== -->
-  <div class="atmosphere" aria-hidden="true">
-    <div class="atmosphere__glow atmosphere__glow--top"></div>
-    <div class="atmosphere__glow atmosphere__glow--bottom"></div>
-  </div>
 
   <!-- Dev tools -->
   <button id="dev-trigger" class="dev-trigger" type="button" hidden aria-label="تنظیمات پس‌زمینه">⚙</button>
@@ -59,7 +53,7 @@
     </div>
   </aside>
 
-  <!-- ============== LAYER 3 — UI ============== -->
+  <!-- ============== LAYER 2 — UI ============== -->
   <main class="layout" data-mode="login">
 
     <!-- ================= LEFT: AUTH ================= -->
@@ -269,89 +263,119 @@
       </div>
     </aside>
 
-    <!-- ================= RIGHT: 3D HERO ================= -->
+    <!-- ================= RIGHT: 3D IDENTITY OBJECT ================= -->
     <section class="visual" aria-hidden="true">
-      <div class="visual__atmosphere">
-        <div class="atmosphere__glow atmosphere__glow--purple"></div>
-        <div class="atmosphere__glow atmosphere__glow--blue"></div>
-        <div class="visual__particles" id="visual-particles"></div>
-      </div>
+      <div class="visual__glow"></div>
 
-      <div class="visual__stage" id="visual-stage">
-        <div class="visual__scene" id="visual-scene">
+      <div class="visual__scene">
 
-          <!-- Orbit rings (decorative ellipses) -->
-          <div class="ring ring--1"></div>
-          <div class="ring ring--2"></div>
-          <div class="ring ring--3"></div>
+        <!-- Floating group: hexagon + ribbon -->
+        <div class="hero-float">
 
-          <!-- Floor shadow -->
-          <div class="floor-shadow"></div>
+          <!-- Hexagonal glass identity structure -->
+          <div class="hero-hex">
+            <div class="hero-hex__layer hero-hex__layer--back"></div>
+            <div class="hero-hex__layer hero-hex__layer--mid"></div>
+            <div class="hero-hex__layer hero-hex__layer--front"></div>
 
-          <!-- Central 3D ID Card -->
-          <div class="id-card-wrapper" id="id-card-wrapper">
-            <div class="id-card">
-              <div class="id-card__face id-card__face--back"></div>
-              <div class="id-card__face id-card__face--front">
-                <div class="id-card__avatar">
-                  <div class="id-card__avatar-halo"></div>
-                  <svg class="id-card__avatar-icon" viewBox="0 0 48 48" width="46" height="46">
-                    <circle cx="24" cy="18" r="8" fill="white"/>
-                    <path d="M6 44c0-10 8-16 18-16s18 6 18 16" fill="white"/>
-                  </svg>
-                  <span class="id-card__verified">
-                    <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
-                      <path d="M2 6l3 3 5-5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                </div>
-                <div class="id-card__meta">
-                  <div class="id-card__line id-card__line--name"></div>
-                  <div class="id-card__line id-card__line--sub"></div>
-                  <div class="id-card__line id-card__line--sub2"></div>
-                </div>
-                <div class="id-card__footer">
-                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                    <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/>
-                    <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>SECURE</span>
-                </div>
-              </div>
-              <div class="id-card__shine"></div>
+            <!-- Edge highlights -->
+            <svg class="hero-hex__edge" viewBox="0 0 260 300" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hexEdge" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="rgba(255,255,255,0.95)"/>
+                  <stop offset="0.5" stop-color="rgba(233,213,255,0.65)"/>
+                  <stop offset="1" stop-color="rgba(167,139,250,0.85)"/>
+                </linearGradient>
+              </defs>
+              <polygon points="130,10 250,73 250,227 130,290 10,227 10,73"
+                       fill="none" stroke="url(#hexEdge)" stroke-width="2.5"/>
+              <polyline points="10,73 130,10 250,73"
+                        fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/>
+            </svg>
+
+            <!-- Purple user silhouette -->
+            <div class="hero-user">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="userGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c4b5fd"/>
+                    <stop offset="0.5" stop-color="#a78bfa"/>
+                    <stop offset="1" stop-color="#7c3aed"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="34" r="19" fill="url(#userGrad)"/>
+                <path d="M14 92 Q14 58 50 58 Q86 58 86 92 Z" fill="url(#userGrad)"/>
+              </svg>
+            </div>
+
+            <!-- Three security asterisks -->
+            <div class="hero-asterisks">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <g fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="3" x2="12" y2="21"/>
+                  <line x1="4" y1="7" x2="20" y2="17"/>
+                  <line x1="4" y1="17" x2="20" y2="7"/>
+                </g>
+              </svg>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <g fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="3" x2="12" y2="21"/>
+                  <line x1="4" y1="7" x2="20" y2="17"/>
+                  <line x1="4" y1="17" x2="20" y2="7"/>
+                </g>
+              </svg>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <g fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="12" y1="3" x2="12" y2="21"/>
+                  <line x1="4" y1="7" x2="20" y2="17"/>
+                  <line x1="4" y1="17" x2="20" y2="7"/>
+                </g>
+              </svg>
             </div>
           </div>
 
-          <!-- Orbiting satellites -->
-          <div class="satellite satellite--shield">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-              <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <div class="satellite satellite--key">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-              <circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M11 12l9-9M17 6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-
-          <div class="satellite satellite--check">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <!-- Small glowing nodes -->
-          <div class="node node--1"></div>
-          <div class="node node--2"></div>
-          <div class="node node--3"></div>
-          <div class="node node--4"></div>
+          <!-- Orbital ribbon -->
+          <div class="hero-ribbon"></div>
 
         </div>
+
+        <!-- Wooden pedestal -->
+        <svg class="pedestal" viewBox="0 0 420 130" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0c99a"/>
+              <stop offset="1" stop-color="#d4a574"/>
+            </linearGradient>
+            <linearGradient id="woodFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b8865a"/>
+              <stop offset="0.5" stop-color="#a0703f"/>
+              <stop offset="1" stop-color="#7a4a20"/>
+            </linearGradient>
+            <pattern id="grain" width="6" height="20" patternUnits="userSpaceOnUse">
+              <line x1="1" y1="0" x2="1" y2="20" stroke="rgba(80,40,15,0.22)" stroke-width="0.7"/>
+              <line x1="4" y1="0" x2="4" y2="20" stroke="rgba(80,40,15,0.12)" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+
+          <!-- Cast shadow -->
+          <ellipse class="pedestal__shadow" cx="210" cy="120" rx="180" ry="10" fill="rgba(0,0,0,0.45)"/>
+
+          <!-- Top bevel face -->
+          <polygon points="60,5 360,5 420,45 0,45" fill="url(#woodTop)"/>
+          <polygon points="60,5 360,5 420,45 0,45" fill="url(#grain)" opacity="0.5"/>
+
+          <!-- Front face -->
+          <rect x="0" y="45" width="420" height="70" fill="url(#woodFront)" rx="2"/>
+          <rect x="0" y="45" width="420" height="70" fill="url(#grain)" rx="2" opacity="0.7"/>
+
+          <!-- Edge highlights -->
+          <line x1="0" y1="45" x2="420" y2="45" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="0" y1="115" x2="420" y2="115" stroke="rgba(0,0,0,0.4)" stroke-width="2"/>
+        </svg>
+
       </div>
     </section>
+
   </main>
 
   <script type="module" src="assets/js/app.js"></script>
