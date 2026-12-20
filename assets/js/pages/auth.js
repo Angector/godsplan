@@ -26,11 +26,13 @@ function initViewSwitching() {
   const views = Array.from(document.querySelectorAll('.auth-view'));
 
   function show(name) {
-    views.forEach((v) => { v.hidden = v.dataset.view !== name; });
-    const active = views.find((v) => !v.hidden);
-    const firstField = active?.querySelector('input, button');
+    views.forEach((v) => {
+      v.classList.toggle('is-active', v.dataset.view === name);
+    });
+    const active = views.find((v) => v.classList.contains('is-active'));
+    const firstField = active?.querySelector('input:not([type="hidden"]), button');
     if (firstField) {
-      requestAnimationFrame(() => firstField.focus({ preventScroll: true }));
+      setTimeout(() => firstField.focus({ preventScroll: true }), 80);
     }
   }
 

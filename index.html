@@ -10,7 +10,6 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" />
 
   <link rel="stylesheet" href="assets/css/base.css" />
@@ -19,8 +18,10 @@
 </head>
 <body class="auth-page">
 
+  <!-- پس‌زمینه ویدیویی -->
   <div id="video-background" class="video-bg" aria-hidden="true"></div>
 
+  <!-- پنل توسعه‌دهنده -->
   <button id="dev-trigger" class="dev-trigger" type="button" hidden aria-label="تنظیمات پس‌زمینه">⚙</button>
 
   <aside id="dev-panel" class="dev-panel" hidden>
@@ -33,229 +34,298 @@
         <span>بارگذاری فایل (MP4/WebM)</span>
         <input type="file" id="dev-video-file" accept="video/mp4,video/webm" />
       </label>
-
       <label class="dev-field">
         <span>یا آدرس مستقیم ویدیو</span>
         <input type="url" id="dev-video-url" dir="ltr" placeholder="https://example.com/video.mp4" />
       </label>
-
       <div class="dev-actions">
         <button type="button" id="dev-url-apply" class="dev-btn">اعمال آدرس</button>
         <button type="button" id="dev-reset" class="dev-btn">بازنشانی</button>
         <button type="button" id="dev-remove" class="dev-btn dev-btn--danger">حذف ویدیو</button>
       </div>
-
       <p class="dev-note">
-        پیش‌نمایش فایل محلی موقت است. برای پس‌زمینه دائمی، فایل را در
-        <code>assets/media/videos/auth-background.mp4</code> قرار دهید و
-        <code>defaultVideoUrl</code> را در <code>config.js</code> تنظیم کنید.
+        پیش‌نمایش فایل محلی موقت است. برای پس‌زمینه دائمی:
+        <code>assets/media/videos/auth-background.mp4</code>
+        و مقدار <code>defaultVideoUrl</code> در <code>config.js</code>.
       </p>
     </div>
   </aside>
 
-  <main class="auth-shell">
-    <div class="auth-card">
+  <!-- چیدمان اصلی -->
+  <main class="layout">
 
-      <!-- ======================== LOGIN ======================== -->
-      <section class="auth-view" data-view="login">
-        <header class="auth-head">
-          <div class="brand">
-            <span class="brand__mark" aria-hidden="true">ک</span>
-            <span class="brand__name">کارگاه</span>
-          </div>
-          <h1 class="auth-title">خوش برگشتی!</h1>
-          <p class="auth-subtitle">برای ادامه وارد حساب کاربری خودت شو.</p>
-        </header>
+    <!-- ============ LEFT: AUTH ============ -->
+    <aside class="auth-panel">
+      <div class="auth-card">
 
-        <form class="auth-form" id="login-form" novalidate>
-          <div class="field">
-            <label for="login-email">ایمیل</label>
-            <input id="login-email" name="email" type="email" dir="ltr"
-                   autocomplete="email" placeholder="you@example.com" required />
-            <p class="field__error" data-error-for="login-email"></p>
-          </div>
-
-          <div class="field">
-            <label for="login-password">رمز عبور</label>
-            <div class="field__control">
-              <input id="login-password" name="password" type="password" dir="ltr"
-                     autocomplete="current-password" placeholder="رمز عبور" required />
-              <button type="button" class="field__toggle"
-                      data-toggle-password="login-password" aria-label="نمایش رمز">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round"
-                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
-                  <circle cx="12" cy="12" r="3" fill="none"
-                          stroke="currentColor" stroke-width="1.8"/>
-                </svg>
-              </button>
+        <!-- ======================== LOGIN ======================== -->
+        <section class="auth-view is-active" data-view="login">
+          <header class="auth-head">
+            <div class="brand">
+              <span class="brand__mark" aria-hidden="true">ک</span>
+              <span class="brand__name">کارگاه</span>
             </div>
-            <p class="field__error" data-error-for="login-password"></p>
-          </div>
+            <h1 class="auth-title">خوش برگشتی!</h1>
+            <p class="auth-subtitle">برای ادامه وارد حساب کاربری خودت شو.</p>
+          </header>
 
-          <div class="field-row">
-            <label class="checkbox">
-              <input type="checkbox" name="remember" />
-              <span>مرا به خاطر بسپار</span>
-            </label>
-            <button type="button" class="link" data-action="go-forgot">فراموشی رمز عبور؟</button>
-          </div>
-
-          <button type="submit" class="btn btn--primary btn--block">ورود</button>
-
-          <div class="auth-sep"><span>یا</span></div>
-
-          <button type="button" class="btn btn--google btn--block" data-action="google-login">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.28-1.93-6.14-4.52H2.2v2.84A10.99 10.99 0 0 0 12 23z"/>
-              <path fill="#FBBC05" d="M5.86 14.12A6.6 6.6 0 0 1 5.5 12c0-.74.13-1.46.36-2.12V7.04H2.2A11 11 0 0 0 1 12c0 1.78.42 3.46 1.2 4.96l3.66-2.84z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.2 7.04l3.66 2.84C6.72 7.31 9.14 5.38 12 5.38z"/>
-            </svg>
-            <span>ادامه با گوگل</span>
-          </button>
-
-          <p class="auth-foot">
-            حساب نداری؟
-            <button type="button" class="link" data-action="go-signup">ثبت‌نام کن</button>
-          </p>
-        </form>
-      </section>
-
-      <!-- ======================== SIGNUP ======================== -->
-      <section class="auth-view" data-view="signup" hidden>
-        <header class="auth-head">
-          <div class="brand">
-            <span class="brand__mark" aria-hidden="true">ک</span>
-            <span class="brand__name">کارگاه</span>
-          </div>
-          <h1 class="auth-title">به جمع ما خوش اومدی!</h1>
-          <p class="auth-subtitle">حساب کاربری خودت رو بساز و شروع کن.</p>
-        </header>
-
-        <form class="auth-form" id="signup-form" novalidate>
-          <div class="field-grid">
+          <form class="auth-form" id="login-form" novalidate>
             <div class="field">
-              <label for="signup-firstname">نام</label>
-              <input id="signup-firstname" name="firstName" type="text"
-                     autocomplete="given-name" required />
-              <p class="field__error" data-error-for="signup-firstname"></p>
+              <label for="login-email">ایمیل</label>
+              <input id="login-email" name="email" type="email" dir="ltr"
+                     autocomplete="email" placeholder="you@example.com" required />
+              <p class="field__error" data-error-for="login-email"></p>
             </div>
+
             <div class="field">
-              <label for="signup-lastname">نام خانوادگی</label>
-              <input id="signup-lastname" name="lastName" type="text"
-                     autocomplete="family-name" required />
-              <p class="field__error" data-error-for="signup-lastname"></p>
+              <label for="login-password">رمز عبور</label>
+              <div class="field__control">
+                <input id="login-password" name="password" type="password" dir="ltr"
+                       autocomplete="current-password" placeholder="رمز عبور" required />
+                <button type="button" class="field__toggle"
+                        data-toggle-password="login-password" aria-label="نمایش رمز">
+                  <svg class="field__toggle-icon field__toggle-icon--open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <svg class="field__toggle-icon field__toggle-icon--closed" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="field__error" data-error-for="login-password"></p>
             </div>
-          </div>
 
-          <div class="field">
-            <label for="signup-email">ایمیل</label>
-            <input id="signup-email" name="email" type="email" dir="ltr"
-                   autocomplete="email" placeholder="you@example.com" required />
-            <p class="field__error" data-error-for="signup-email"></p>
-          </div>
-
-          <div class="field">
-            <label for="signup-password">رمز عبور</label>
-            <div class="field__control">
-              <input id="signup-password" name="password" type="password" dir="ltr"
-                     autocomplete="new-password" placeholder="رمز عبور" required />
-              <button type="button" class="field__toggle"
-                      data-toggle-password="signup-password" aria-label="نمایش رمز">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round"
-                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
-                  <circle cx="12" cy="12" r="3" fill="none"
-                          stroke="currentColor" stroke-width="1.8"/>
-                </svg>
-              </button>
+            <div class="field-row">
+              <label class="checkbox">
+                <input type="checkbox" name="remember" />
+                <span>مرا به خاطر بسپار</span>
+              </label>
+              <button type="button" class="link" data-action="go-forgot">فراموشی رمز عبور؟</button>
             </div>
-            <div class="strength" id="strength" data-score="0">
-              <div class="strength__bar"><div class="strength__fill"></div></div>
-              <span class="strength__label" id="strength-label" aria-live="polite">حداقل ۸ کاراکتر</span>
+
+            <button type="submit" class="btn btn--primary btn--block">ورود</button>
+
+            <div class="auth-sep"><span>یا</span></div>
+
+            <button type="button" class="btn btn--google btn--block" data-action="google-login">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.28-1.93-6.14-4.52H2.2v2.84A10.99 10.99 0 0 0 12 23z"/>
+                <path fill="#FBBC05" d="M5.86 14.12A6.6 6.6 0 0 1 5.5 12c0-.74.13-1.46.36-2.12V7.04H2.2A11 11 0 0 0 1 12c0 1.78.42 3.46 1.2 4.96l3.66-2.84z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.2 7.04l3.66 2.84C6.72 7.31 9.14 5.38 12 5.38z"/>
+              </svg>
+              <span>ادامه با گوگل</span>
+            </button>
+
+            <p class="auth-foot">
+              حساب نداری؟
+              <button type="button" class="link" data-action="go-signup">ثبت‌نام کن</button>
+            </p>
+          </form>
+        </section>
+
+        <!-- ======================== SIGNUP ======================== -->
+        <section class="auth-view" data-view="signup">
+          <header class="auth-head">
+            <div class="brand">
+              <span class="brand__mark" aria-hidden="true">ک</span>
+              <span class="brand__name">کارگاه</span>
             </div>
-            <p class="field__error" data-error-for="signup-password"></p>
-          </div>
+            <h1 class="auth-title">به جمع ما خوش اومدی!</h1>
+            <p class="auth-subtitle">حساب کاربری خودت رو بساز و شروع کن.</p>
+          </header>
 
-          <div class="field">
-            <label for="signup-confirm">تکرار رمز عبور</label>
-            <div class="field__control">
-              <input id="signup-confirm" name="confirmPassword" type="password" dir="ltr"
-                     autocomplete="new-password" placeholder="رمز عبور را تکرار کن" required />
-              <button type="button" class="field__toggle"
-                      data-toggle-password="signup-confirm" aria-label="نمایش رمز">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round"
-                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
-                  <circle cx="12" cy="12" r="3" fill="none"
-                          stroke="currentColor" stroke-width="1.8"/>
-                </svg>
-              </button>
+          <form class="auth-form" id="signup-form" novalidate>
+            <div class="field-grid">
+              <div class="field">
+                <label for="signup-firstname">نام</label>
+                <input id="signup-firstname" name="firstName" type="text"
+                       autocomplete="given-name" required />
+                <p class="field__error" data-error-for="signup-firstname"></p>
+              </div>
+              <div class="field">
+                <label for="signup-lastname">نام خانوادگی</label>
+                <input id="signup-lastname" name="lastName" type="text"
+                       autocomplete="family-name" required />
+                <p class="field__error" data-error-for="signup-lastname"></p>
+              </div>
             </div>
-            <p class="field__error" data-error-for="signup-confirm"></p>
-          </div>
 
-          <div class="field field--terms">
-            <label class="checkbox checkbox--terms">
-              <input type="checkbox" name="terms" id="signup-terms" required />
-              <span>قوانین و مقررات را می‌پذیرم</span>
-            </label>
-            <p class="field__error" data-error-for="signup-terms"></p>
-          </div>
+            <div class="field">
+              <label for="signup-email">ایمیل</label>
+              <input id="signup-email" name="email" type="email" dir="ltr"
+                     autocomplete="email" placeholder="you@example.com" required />
+              <p class="field__error" data-error-for="signup-email"></p>
+            </div>
 
-          <button type="submit" class="btn btn--primary btn--block">ساخت حساب</button>
+            <div class="field">
+              <label for="signup-password">رمز عبور</label>
+              <div class="field__control">
+                <input id="signup-password" name="password" type="password" dir="ltr"
+                       autocomplete="new-password" placeholder="رمز عبور" required />
+                <button type="button" class="field__toggle"
+                        data-toggle-password="signup-password" aria-label="نمایش رمز">
+                  <svg class="field__toggle-icon field__toggle-icon--open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <svg class="field__toggle-icon field__toggle-icon--closed" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="strength" id="strength" data-score="0">
+                <div class="strength__bar"><div class="strength__fill"></div></div>
+                <span class="strength__label" id="strength-label" aria-live="polite">حداقل ۸ کاراکتر</span>
+              </div>
+              <p class="field__error" data-error-for="signup-password"></p>
+            </div>
 
-          <div class="auth-sep"><span>یا</span></div>
+            <div class="field">
+              <label for="signup-confirm">تکرار رمز عبور</label>
+              <div class="field__control">
+                <input id="signup-confirm" name="confirmPassword" type="password" dir="ltr"
+                       autocomplete="new-password" placeholder="رمز عبور را تکرار کن" required />
+                <button type="button" class="field__toggle"
+                        data-toggle-password="signup-confirm" aria-label="نمایش رمز">
+                  <svg class="field__toggle-icon field__toggle-icon--open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <svg class="field__toggle-icon field__toggle-icon--closed" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="field__error" data-error-for="signup-confirm"></p>
+            </div>
 
-          <button type="button" class="btn btn--google btn--block" data-action="google-signup">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.28-1.93-6.14-4.52H2.2v2.84A10.99 10.99 0 0 0 12 23z"/>
-              <path fill="#FBBC05" d="M5.86 14.12A6.6 6.6 0 0 1 5.5 12c0-.74.13-1.46.36-2.12V7.04H2.2A11 11 0 0 0 1 12c0 1.78.42 3.46 1.2 4.96l3.66-2.84z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.2 7.04l3.66 2.84C6.72 7.31 9.14 5.38 12 5.38z"/>
+            <div class="field field--terms">
+              <label class="checkbox checkbox--terms">
+                <input type="checkbox" name="terms" id="signup-terms" required />
+                <span>قوانین و مقررات را می‌پذیرم</span>
+              </label>
+              <p class="field__error" data-error-for="signup-terms"></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">ساخت حساب</button>
+
+            <div class="auth-sep"><span>یا</span></div>
+
+            <button type="button" class="btn btn--google btn--block" data-action="google-signup">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.28-1.93-6.14-4.52H2.2v2.84A10.99 10.99 0 0 0 12 23z"/>
+                <path fill="#FBBC05" d="M5.86 14.12A6.6 6.6 0 0 1 5.5 12c0-.74.13-1.46.36-2.12V7.04H2.2A11 11 0 0 0 1 12c0 1.78.42 3.46 1.2 4.96l3.66-2.84z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.2 7.04l3.66 2.84C6.72 7.31 9.14 5.38 12 5.38z"/>
+              </svg>
+              <span>ثبت‌نام با گوگل</span>
+            </button>
+
+            <p class="auth-foot">
+              حساب داری؟
+              <button type="button" class="link" data-action="go-login">وارد شو</button>
+            </p>
+          </form>
+        </section>
+
+        <!-- ======================== FORGOT ======================== -->
+        <section class="auth-view" data-view="forgot">
+          <header class="auth-head">
+            <div class="brand">
+              <span class="brand__mark" aria-hidden="true">؟</span>
+              <span class="brand__name">کارگاه</span>
+            </div>
+            <h1 class="auth-title">بازیابی رمز عبور</h1>
+            <p class="auth-subtitle">ایمیلت رو وارد کن تا لینک بازیابی برات بفرستیم.</p>
+          </header>
+
+          <form class="auth-form" id="forgot-form" novalidate>
+            <div class="field">
+              <label for="forgot-email">ایمیل</label>
+              <input id="forgot-email" name="email" type="email" dir="ltr"
+                     autocomplete="email" placeholder="you@example.com" required />
+              <p class="field__error" data-error-for="forgot-email"></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">ارسال لینک بازیابی</button>
+
+            <p class="auth-foot">
+              <button type="button" class="link" data-action="go-login">بازگشت به ورود</button>
+            </p>
+          </form>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- ============ RIGHT: 3D VISUAL ============ -->
+    <section class="visual" aria-hidden="true">
+      <div class="visual__glow"></div>
+      <div class="visual__grid"></div>
+
+      <div class="visual__scene">
+
+        <div class="scene__platform"></div>
+
+        <!-- Main Profile Card -->
+        <div class="profile-card">
+          <div class="profile-card__avatar">
+            <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+              <circle cx="24" cy="18" r="8" fill="white"/>
+              <path d="M6 44c0-10 8-16 18-16s18 6 18 16" fill="white"/>
             </svg>
-            <span>ثبت‌نام با گوگل</span>
-          </button>
-
-          <p class="auth-foot">
-            حساب داری؟
-            <button type="button" class="link" data-action="go-login">وارد شو</button>
-          </p>
-        </form>
-      </section>
-
-      <!-- ======================== FORGOT ======================== -->
-      <section class="auth-view" data-view="forgot" hidden>
-        <header class="auth-head">
-          <div class="brand">
-            <span class="brand__mark" aria-hidden="true">؟</span>
-            <span class="brand__name">کارگاه</span>
+            <span class="profile-card__verified">
+              <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
+                <path d="M2 6l3 3 5-5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </div>
-          <h1 class="auth-title">بازیابی رمز عبور</h1>
-          <p class="auth-subtitle">ایمیلت رو وارد کن تا لینک بازیابی برات بفرستیم.</p>
-        </header>
-
-        <form class="auth-form" id="forgot-form" novalidate>
-          <div class="field">
-            <label for="forgot-email">ایمیل</label>
-            <input id="forgot-email" name="email" type="email" dir="ltr"
-                   autocomplete="email" placeholder="you@example.com" required />
-            <p class="field__error" data-error-for="forgot-email"></p>
+          <div class="profile-card__lines">
+            <div class="profile-line profile-line--name"></div>
+            <div class="profile-line profile-line--sub"></div>
+            <div class="profile-line profile-line--sub2"></div>
           </div>
+        </div>
 
-          <button type="submit" class="btn btn--primary btn--block">ارسال لینک بازیابی</button>
+        <!-- Orbiting Badges -->
+        <div class="float-badge float-badge--shield">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
 
-          <p class="auth-foot">
-            <button type="button" class="link" data-action="go-login">بازگشت به ورود</button>
-          </p>
-        </form>
-      </section>
+        <div class="float-badge float-badge--key">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 12l9-9M17 6l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
 
-    </div>
+        <div class="float-badge float-badge--check">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <script type="module" src="assets/js/app.js"></script>

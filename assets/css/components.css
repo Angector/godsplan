@@ -34,7 +34,8 @@
   box-shadow: 0 6px 16px rgba(124, 58, 237, .24);
 }
 .btn--primary:hover:not(:disabled) {
-  box-shadow: 0 8px 22px rgba(124, 58, 237, .34);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, .38);
+  transform: translateY(-1px);
 }
 
 .btn--google {
@@ -99,7 +100,8 @@
   background: #fff;
   font-size: 14px;
   transition: border-color var(--transition),
-              box-shadow var(--transition);
+              box-shadow var(--transition),
+              background var(--transition);
 }
 
 .field input[dir="ltr"] {
@@ -124,7 +126,7 @@
   box-shadow: 0 0 0 4px rgba(220, 38, 38, .10);
 }
 
-/* Password control — eye icon on right side */
+/* Password control — dual-icon toggle */
 .field__control { position: relative; }
 
 .field .field__control input[type="password"],
@@ -152,7 +154,30 @@
 .field__toggle:hover { background: #f1f5f9; color: var(--color-text); }
 .field__toggle.is-visible { color: var(--color-primary); }
 
-/* Errors only when they have text — no reserved empty space */
+.field__toggle-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.field__toggle-icon--open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.field__toggle-icon--closed {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+.field__toggle.is-visible .field__toggle-icon--open {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+.field__toggle.is-visible .field__toggle-icon--closed {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Errors only when they have text */
 .field__error {
   font-size: 12px;
   line-height: 1.5;
@@ -180,7 +205,7 @@
   flex-shrink: 0;
 }
 
-/* ---------- Link (text button) ---------- */
+/* ---------- Link ---------- */
 .link {
   border: none;
   background: transparent;
@@ -192,7 +217,7 @@
 }
 .link:hover { color: var(--color-primary-7); text-decoration: underline; }
 
-/* ---------- Password strength (single compact row, fixed height) ---------- */
+/* ---------- Password strength ---------- */
 .strength {
   display: flex;
   align-items: center;
@@ -238,7 +263,6 @@
   gap: 8px;
   pointer-events: none;
 }
-
 .toast {
   pointer-events: auto;
   padding: 10px 16px;
@@ -250,12 +274,10 @@
   box-shadow: var(--shadow-lg);
   animation: toast-in 200ms ease;
 }
-
 .toast--success { background: #15803d; }
 .toast--error   { background: #b91c1c; }
 .toast--warn    { background: #b45309; }
 .toast--info    { background: #1e40af; }
-
 .toast--leaving { opacity: 0; transform: translateY(6px); transition: all 200ms ease; }
 
 @keyframes toast-in {
