@@ -1,28 +1,38 @@
+// =========================================================
+// config.js — پیکربندی کاروسل و ویدیو
+// =========================================================
+
 export const CONFIG = {
-  appName: 'کارگاه',
-  appVersion: '0.2.0',
+  video: {
+    src: "assets/media/videos/auth-background.mp4",
+  },
 
-  devMode: false,
+  carousel: {
+    interval: 4500, // میلی‌ثانیه
+    transitionMs: 600,
 
-  auth: {
-    /**
-     * ویدیوی اصلی پس‌زمینه — مسیر دقیق فایل خودت.
-     * اگر فایل جای دیگری است، همین مقدار را تغییر بده.
-     */
-    defaultVideoUrl: 'assets/media/videos/auth-background.mp4',
-
-    /**
-     * مسیرهای جایگزین در صورت ۴۰۴.
-     * قبل از نمایش fallback گرادیانی امتحان می‌شوند.
-     */
-    videoFallbacks: [
-      'assets/media/videos/auth-background.webm',
-      'assets/media/videos/background.mp4',
-      'assets/media/videos/bg.mp4',
+    slides: [
+      {
+        id: "slide-01",
+        image: "assets/media/images/auth/1.jpg",
+        title: "پروژه‌هات رو هوشمندانه مدیریت کن",
+        description:
+          "از ایده تا اجرا، تمام مراحل پروژه‌هات رو در یک فضای یکپارچه دنبال کن.",
+      },
+      {
+        id: "slide-02",
+        image: "assets/media/images/auth/2.jpg",
+        title: "برای هدف‌هات برنامه‌ریزی کن",
+        description:
+          "زمان، وظایف و عادت‌هات رو با نظم و تمرکز بیشتری مدیریت کن.",
+      },
+      {
+        id: "slide-03",
+        image: "assets/media/images/auth/3.jpg",
+        title: "با دوستانت پیشرفت کن",
+        description:
+          "پروژه‌های مشترک بساز، دوستانت رو دعوت کن و با هم به اهدافتون برسید.",
+      },
     ],
-
-    maxVideoFileSize: 50 * 1024 * 1024,
-    minPasswordLength: 8,
-    videoCrop: 1.04,
   },
 };
