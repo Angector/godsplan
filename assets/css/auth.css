@@ -12,13 +12,13 @@
 
 /* ---------- کارت اصلی ---------- */
 .auth-card {
-  width: min(960px, 100%);
-  min-height: 540px;
+  width: min(820px, 100%);
+  min-height: 470px;
   display: grid;
   grid-template-columns: 48fr 52fr;
-  direction: ltr; /* ستون اول = سمت چپ فیزیکی */
+  direction: ltr;
   background: var(--surface);
-  border-radius: var(--radius-card);
+  border-radius: 22px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
   position: relative;
@@ -27,7 +27,7 @@
 /* ---------- پنل فرم (چپ) ---------- */
 .auth-card__form {
   direction: rtl;
-  padding: clamp(26px, 3vw, 40px);
+  padding: clamp(20px, 2.4vw, 30px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -36,12 +36,12 @@
 }
 
 .auth-head {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .auth-head__title {
-  margin: 0 0 6px;
-  font-size: clamp(22px, 2.2vw, 27px);
+  margin: 0 0 4px;
+  font-size: clamp(19px, 1.8vw, 22px);
   font-weight: 800;
   color: #1e1b4b;
   line-height: 1.4;
@@ -49,15 +49,15 @@
 
 .auth-head__sub {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--muted);
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .auth-row {
@@ -69,16 +69,40 @@
 }
 
 .auth-switch {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
+}
+
+/* کوچک‌سازی فیلدها و دکمه‌ها داخل کارت */
+.auth-card .field__input,
+.auth-card .btn {
+  height: 40px;
+  font-size: 13px;
+}
+
+.auth-card .field__label {
+  font-size: 11.5px;
+}
+
+.auth-card .brand {
+  margin-bottom: 14px;
+}
+
+.auth-card .brand__mark {
+  width: 34px;
+  height: 34px;
+}
+
+.auth-card .brand__name {
+  font-size: 16px;
 }
 
 /* ---------- انتقال بین Login و Signup ---------- */
@@ -125,8 +149,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(320px 260px at 78% 12%, rgba(99, 102, 241, 0.10), transparent 70%),
-    radial-gradient(280px 240px at 12% 92%, rgba(168, 85, 247, 0.10), transparent 70%);
+    radial-gradient(260px 200px at 78% 12%, rgba(99, 102, 241, 0.10), transparent 70%),
+    radial-gradient(240px 200px at 12% 92%, rgba(168, 85, 247, 0.10), transparent 70%);
   pointer-events: none;
 }
 
@@ -135,7 +159,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 28px 24px 22px;
+  padding: 20px 18px 16px;
   outline: none;
 }
 
@@ -146,7 +170,7 @@
 .carousel__viewport {
   position: relative;
   flex: 1;
-  min-height: 260px;
+  min-height: 210px;
 }
 
 .carousel__track {
@@ -161,8 +185,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 8px 12px;
+  gap: 8px;
+  padding: 4px 8px;
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -185,11 +209,11 @@
 /* تصویر مربعی (۱:۱) */
 .carousel__media {
   width: 100%;
-  max-width: 260px;
+  max-width: 200px;
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
 }
 
@@ -204,18 +228,18 @@
 
 .carousel__title {
   margin: 0;
-  font-size: clamp(17px, 1.6vw, 21px);
+  font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 700;
   color: #1e1b4b;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .carousel__desc {
   margin: 0;
-  max-width: 340px;
-  font-size: clamp(13px, 1.2vw, 14.5px);
+  max-width: 300px;
+  font-size: clamp(11.5px, 1vw, 13px);
   color: var(--muted);
-  line-height: 1.9;
+  line-height: 1.8;
 }
 
 /* دکمه‌های ناوبری */
@@ -223,8 +247,8 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(99, 102, 241, 0.18);
   background: rgba(255, 255, 255, 0.78);
@@ -241,8 +265,8 @@
 }
 
 .carousel__nav svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .carousel:hover .carousel__nav,
@@ -256,11 +280,11 @@
 }
 
 .carousel__nav--prev {
-  right: 10px;
+  right: 8px;
 }
 
 .carousel__nav--next {
-  left: 10px;
+  left: 8px;
 }
 
 @media (hover: none) {
@@ -273,18 +297,18 @@
 .carousel__footer {
   display: flex;
   justify-content: center;
-  padding-top: 8px;
+  padding-top: 6px;
 }
 
 .carousel__dots {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .carousel__dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   padding: 0;
   border: none;
   border-radius: 999px;
@@ -294,7 +318,7 @@
 }
 
 .carousel__dot.is-active {
-  width: 26px;
+  width: 22px;
   background: linear-gradient(90deg, var(--brand-1), var(--brand-3));
 }
 
@@ -302,6 +326,7 @@
 @media (max-width: 900px) {
   .auth-card {
     grid-template-columns: 45fr 55fr;
+    width: min(740px, 100%);
   }
 }
 
@@ -314,34 +339,34 @@
   .auth-card {
     grid-template-columns: 1fr;
     width: 100%;
-    max-width: 460px;
+    max-width: 420px;
     min-height: 0;
-    border-radius: 22px;
+    border-radius: 20px;
   }
 
   .auth-card__form {
-    padding: 26px 20px 22px;
+    padding: 22px 18px 18px;
   }
 
   .auth-card__carousel {
-    min-height: 250px;
+    min-height: 220px;
   }
 
   .carousel {
-    padding: 20px 16px 18px;
+    padding: 16px 14px 14px;
   }
 
   .carousel__viewport {
-    min-height: 170px;
+    min-height: 140px;
   }
 
   .carousel__media {
-    max-width: 180px;
+    max-width: 150px;
   }
 
   .carousel__desc {
-    font-size: 12.5px;
-    line-height: 1.8;
+    font-size: 11.5px;
+    line-height: 1.75;
   }
 }
 
@@ -350,20 +375,20 @@
     grid-template-columns: 1fr;
   }
 
-  .field__input,
-  .btn {
-    height: 44px;
+  .auth-card .field__input,
+  .auth-card .btn {
+    height: 40px;
   }
 
   .auth-head__title {
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .brand__name {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .carousel__media {
-    max-width: 160px;
+    max-width: 130px;
   }
 }
