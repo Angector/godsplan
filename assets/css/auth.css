@@ -1,25 +1,22 @@
 /* =========================================================
-   auth.css — RESTORED LAYOUT (FIXED CENTERING IN RTL)
+   auth.css — چیدمان کارت، پنل فرم، کاروسل
    ========================================================= */
 
-/* ---------- صفحه — FIX: centering در RTL ---------- */
+/* ---------- صفحه ---------- */
 .auth-page {
   min-height: 100svh;
-  min-height: 100vh; /* fallback */
   display: grid;
-  grid-template-columns: 1fr;   /* ⬅️ ستون کل عرض را می‌گیرد */
-  justify-content: center;       /* ⬅️ ستون را وسط می‌آورد */
   place-items: center;
   padding: clamp(16px, 3vw, 40px);
 }
 
 /* ---------- کارت اصلی ---------- */
 .auth-card {
-  width: min(900px, 100%);
-  min-height: 550px;
+  width: min(820px, 100%);
+  min-height: 470px;
   display: grid;
-  grid-template-columns: 44fr 56fr;
-  direction: ltr;                 /* پنل فرم = چپ فیزیکی، کاروسل = راست فیزیکی */
+  grid-template-columns: 48fr 52fr;
+  direction: ltr;
   background: var(--surface);
   border-radius: 22px;
   box-shadow: var(--shadow-card);
@@ -27,25 +24,24 @@
   position: relative;
 }
 
-/* ---------- پنل فرم (چپ فیزیکی) ---------- */
+/* ---------- پنل فرم (چپ) ---------- */
 .auth-card__form {
   direction: rtl;
-  padding: clamp(18px, 2vw, 26px);
+  padding: clamp(20px, 2.4vw, 30px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   background: #fff;
   min-width: 0;
-  min-height: 0;
 }
 
 .auth-head {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .auth-head__title {
   margin: 0 0 4px;
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: clamp(19px, 1.8vw, 22px);
   font-weight: 800;
   color: #1e1b4b;
   line-height: 1.4;
@@ -53,7 +49,7 @@
 
 .auth-head__sub {
   margin: 0;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -61,7 +57,7 @@
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .auth-row {
@@ -69,13 +65,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 1px 0;
+  margin: 2px 0;
 }
 
 .auth-switch {
   margin: 2px 0 0;
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -85,7 +81,7 @@
   gap: 8px;
 }
 
-/* فشرده‌سازی اجزای فرم داخل کارت */
+/* کوچک‌سازی فیلدها و دکمه‌ها داخل کارت */
 .auth-card .field__input,
 .auth-card .btn {
   height: 40px;
@@ -96,22 +92,8 @@
   font-size: 11.5px;
 }
 
-.auth-card .field__icon {
-  width: 16px;
-  height: 16px;
-  inset-inline-start: 12px;
-}
-
-.auth-card .field__control--icon .field__input {
-  padding-inline-start: 38px;
-}
-
-.auth-card .field__control--toggle .field__input {
-  padding-inline-end: 38px;
-}
-
 .auth-card .brand {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .auth-card .brand__mark {
@@ -121,20 +103,6 @@
 
 .auth-card .brand__name {
   font-size: 16px;
-}
-
-.auth-card .checkbox {
-  font-size: 11.5px;
-}
-
-.auth-card .link--sm,
-.auth-card .auth-switch,
-.auth-card .auth-divider {
-  font-size: 11px;
-}
-
-.auth-card .auth-divider {
-  margin: 0;
 }
 
 /* ---------- انتقال بین Login و Signup ---------- */
@@ -166,7 +134,7 @@
   min-height: 0;
 }
 
-/* ---------- پنل کاروسل (راست فیزیکی) ---------- */
+/* ---------- پنل کاروسل (راست) ---------- */
 .auth-card__carousel {
   direction: rtl;
   position: relative;
@@ -174,7 +142,6 @@
   background: linear-gradient(180deg, #f8faff 0%, #eef2ff 100%);
   overflow: hidden;
   min-width: 0;
-  min-height: 0;
 }
 
 .auth-card__carousel::before {
@@ -182,8 +149,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(300px 240px at 78% 12%, rgba(99, 102, 241, 0.10), transparent 70%),
-    radial-gradient(280px 240px at 12% 92%, rgba(168, 85, 247, 0.10), transparent 70%);
+    radial-gradient(260px 200px at 78% 12%, rgba(99, 102, 241, 0.10), transparent 70%),
+    radial-gradient(240px 200px at 12% 92%, rgba(168, 85, 247, 0.10), transparent 70%);
   pointer-events: none;
 }
 
@@ -192,9 +159,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 14px 16px 12px;
+  padding: 20px 18px 16px;
   outline: none;
-  min-width: 0;
 }
 
 .carousel:focus-visible {
@@ -204,7 +170,7 @@
 .carousel__viewport {
   position: relative;
   flex: 1;
-  min-height: 360px;
+  min-height: 210px;
 }
 
 .carousel__track {
@@ -219,8 +185,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0 8px;
+  gap: 8px;
+  padding: 4px 8px;
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -240,17 +206,15 @@
   z-index: 2;
 }
 
-/* تصویر مربعی بزرگ (۲۶۰px) */
+/* تصویر مربعی (۱:۱) */
 .carousel__media {
   width: 100%;
-  max-width: 260px;
+  max-width: 200px;
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
-  flex: none;
-  box-shadow: 0 18px 32px -18px rgba(99, 102, 241, 0.35);
 }
 
 .carousel__media img {
@@ -260,12 +224,11 @@
   object-position: center;
   user-select: none;
   -webkit-user-drag: none;
-  transform: scale(1.05);
 }
 
 .carousel__title {
-  margin: 4px 0 0;
-  font-size: clamp(15px, 1.4vw, 17px);
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 700;
   color: #1e1b4b;
   line-height: 1.5;
@@ -273,10 +236,10 @@
 
 .carousel__desc {
   margin: 0;
-  max-width: 340px;
-  font-size: 12px;
+  max-width: 300px;
+  font-size: clamp(11.5px, 1vw, 13px);
   color: var(--muted);
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 /* دکمه‌های ناوبری */
@@ -288,7 +251,7 @@
   height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(99, 102, 241, 0.18);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: grid;
@@ -317,11 +280,11 @@
 }
 
 .carousel__nav--prev {
-  right: 6px;
+  right: 8px;
 }
 
 .carousel__nav--next {
-  left: 6px;
+  left: 8px;
 }
 
 @media (hover: none) {
@@ -360,27 +323,17 @@
 }
 
 /* ---------- ریسپانسیو ---------- */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .auth-card {
-    width: min(820px, 100%);
     grid-template-columns: 45fr 55fr;
-  }
-
-  .carousel__media {
-    max-width: 230px;
-  }
-
-  .carousel__viewport {
-    min-height: 320px;
+    width: min(740px, 100%);
   }
 }
 
-/* ⬇️ بریک‌پوینت موبایل — فقط زیر ۷۲۰px */
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .auth-page {
     padding: 18px 14px 28px;
-    align-items: start;
-    justify-items: center;
+    place-items: start center;
   }
 
   .auth-card {
@@ -396,19 +349,19 @@
   }
 
   .auth-card__carousel {
-    min-height: 0;
+    min-height: 220px;
   }
 
   .carousel {
-    padding: 18px 14px 16px;
+    padding: 16px 14px 14px;
   }
 
   .carousel__viewport {
-    min-height: 300px;
+    min-height: 140px;
   }
 
   .carousel__media {
-    max-width: 220px;
+    max-width: 150px;
   }
 
   .carousel__desc {
@@ -422,6 +375,11 @@
     grid-template-columns: 1fr;
   }
 
+  .auth-card .field__input,
+  .auth-card .btn {
+    height: 40px;
+  }
+
   .auth-head__title {
     font-size: 19px;
   }
@@ -431,10 +389,6 @@
   }
 
   .carousel__media {
-    max-width: 190px;
-  }
-
-  .carousel__viewport {
-    min-height: 270px;
+    max-width: 130px;
   }
 }
